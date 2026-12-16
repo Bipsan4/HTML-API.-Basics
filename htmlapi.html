@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML API</title>
+    <style>
+        #dragBox {
+            width: 220px;
+            min-height: 220px;
+            border: 2px dashed #888;
+        }
+
+        #starryImage {
+            width: 200px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Learning about HTML API</h1>
+
+    <h2>HTML Geolocation</h2>
+    <p>Click the button below to get your current coordinates:</p>
+    <button onclick="getLocation()">Fetch Coordinates</button>
+    <p id="coordinates"></p>
+    <strong>Note:</strong> You need to allow location access in your browser for this feature to work.
+
+    <h2>HTML Drag and Drop API</h2>
+    <p>Drag and drop the given image:</p>
+    <div id="dragBox" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)"></div>
+    <br><br>
+    <img id="starryImage" src="image/Starry. Hubble.jpg" alt="Starry Hubble" draggable="true">
+
+    <script>
+        const coordinates = document.getElementById("coordinates");
+
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(success, error);
+            } else {
+                coordinates.innerHTML = "Geolocation is not supported by this browser.";
+            }
+        }
+
+        function success(position) {
+            coordinates.innerHTML = "Latitude: " + position.coords.latitude +
+                "<br>Longitude: " + position.coords.longitude;
+        }
+
+        function error(err) {
+            alert("Unable to retrieve your location.");
+        }
+
+        const dragBox = document.getElementById("dragBox");
+        const starryImage = document.getElementById("starryImage");
+
+        starryImage.addEventListener("dragstart", function (event) {
+            event.dataTransfer.setData("text/plain", starryImage.id);
+        });
+
+        function dragOverHandler(event) {
+            event.preventDefault();
+            dragBox.style.border = "2px dashed #000";
+        }
+
+        function dropHandler(event) {
+            event.preventDefault();
+            const data = event.dataTransfer.getData("text/plain");
+            if (data === starryImage.id) {
+                dragBox.appendChild(starryImage);
+            }
+            dragBox.style.border = "2px dashed #888";
+        }
+    </script>
+</body>
+</html>
