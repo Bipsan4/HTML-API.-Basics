@@ -28,8 +28,8 @@
 
     <h2>HTML Drag and Drop API</h2>
     <p>Drag and drop the given image:</p>
-    <div id="dragBox" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)"></div>
-    <br><br>
+    <div id="dragBox" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)"></div><br>
+    <div id="dragBox" ondrop="dropHandler(event)" ondragover="dragOverHandler(event)"></div><br>
     <img id="starryImage" src="image/Starry. Hubble.jpg" alt="Starry Hubble" draggable="true">
 
     <script>
@@ -73,5 +73,26 @@
             dragBox.style.border = "2px dashed #888";
         }
     </script>
+    
 </body>
+<button popovertarget="tip1" popovertargetaction="show">Show</button>
+<button popovertarget="tip1" popovertargetaction="hide">Hide</button>
+
+<div id="tip1" popover>
+Here is a tip for you. Follow me on Roblox
+</div>
+<div id="result"></div>
+<script>
+    const x = document.getElementById("result");
+    if (typeof(Storage) !== "undefined") {
+  // Store
+  localStorage.setItem("lastname", "Smith");
+  localStorage.setItem("bgcolor", "Purple");
+  // Retrieve
+  x.innerHTML = localStorage.getItem("lastname");
+  x.style.backgroundColor = localStorage.getItem("bgcolor");
+} else {
+  x.innerHTML = "Sorry, no Web storage support!";
+}
+</script>
 </html>
